@@ -1,8 +1,3 @@
-single quote : ini untuk string value
-contoh
-select * from murids where nama = 'alice'
-double quote : ini untuk string objek database seperti table,colom,database
-contoh select * from "murids" where "nama" = 'alice'
 
 # MYSQL
 
@@ -24,6 +19,12 @@ edit environtment variable -> path (system variable) -> new -> tambahakan path m
 
 **mysql client** adalah aplikasi berbasis terminal yg di sediakan mysql untuk berkomunikasi dengan mysql server. namanya "*mysql.exe*"  
 **mysql workbench** adalah aplikasi mysql client berbasis desktop.  
+
+single quote : ini untuk string value
+contoh
+select * from murids where nama = 'alice'
+double quote : ini untuk string objek database seperti table,colom,database
+contoh select * from "murids" where "nama" = 'alice'
 
 ## TIPE DATA
 ### Data NUMBER  
@@ -87,15 +88,15 @@ contoh :
 | --------------------- | ----------------------------------------------------- |
 | ENUM('Pria','Wanita') | artinya kita hanya bisa menerima data pria dan wanita |
 ### Date and Time
-  sebenarnya kita bisa menggunakan tipe data string untuk menyimpan waktu dan tanggal,namun akan menyulitkan ketika kita butuh melakukan manipulasi waktu.
+sebenarnya kita bisa menggunakan tipe data string untuk menyimpan waktu dan tanggal,namun akan menyulitkan ketika kita butuh melakukan manipulasi waktu.
 
-  | TIPE      | FORMAT              | CONTOH              |
-  | --------- | ------------------- | ------------------- |
-  | DATE      | YYYY-MM-DD          | 2020-10-10          |
-  | DATETIME  | YYYY-MM-DD HH:MM:SS | 2020-10-10 10:10:10 |
-  | TIMESTAMP | YYYY-MM-DD HH:MM:SS | 2020-10-10 10:10:10 |
-  | TIME      | HH:MM:SS            | 10:10:10            |
-  | YEAR      | YYYY                | 2020                |
+| TIPE      | FORMAT              | CONTOH              |
+| --------- | ------------------- | ------------------- |
+| DATE      | YYYY-MM-DD          | 2020-10-10          |
+| DATETIME  | YYYY-MM-DD HH:MM:SS | 2020-10-10 10:10:10 |
+| TIMESTAMP | YYYY-MM-DD HH:MM:SS | 2020-10-10 10:10:10 |
+| TIME      | HH:MM:SS            | 10:10:10            |
+| YEAR      | YYYY                | 2020                |
 ### Boolean
   adalah tipe data kebenaran, isinya TRUE(benar) dan FALSE(salah)
 ## STORAGE ENGINES
@@ -103,26 +104,26 @@ mysql memiliki berbagai cara melakukan pengolahan data.yang populer "**InnoDB**"
 * ```sql
   SHOW ENGINES;
   ```
-  * output
-    ```
-      mysql> show engines;
-    +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
-    | Engine             | Support | Comment                                                        | Transactions | XA   | Savepoints |
-    +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
-    | MEMORY             | YES     | Hash based, stored in memory, useful for temporary tables      | NO           | NO   | NO         |
-    | MRG_MYISAM         | YES     | Collection of identical MyISAM tables                          | NO           | NO   | NO         |
-    | CSV                | YES     | CSV storage engine                                             | NO           | NO   | NO         |
-    | FEDERATED          | NO      | Federated MySQL storage engine                                 | NULL         | NULL | NULL       |
-    | PERFORMANCE_SCHEMA | YES     | Performance Schema                                             | NO           | NO   | NO         |
-    | MyISAM             | YES     | MyISAM storage engine                                          | NO           | NO   | NO         |
-    | InnoDB             | DEFAULT | Supports transactions, row-level locking, and foreign keys     | YES          | YES  | YES        |
-    | ndbinfo            | NO      | MySQL Cluster system information storage engine                | NULL         | NULL | NULL       |
-    | BLACKHOLE          | YES     | /dev/null storage engine (anything you write to it disappears) | NO           | NO   | NO         |
-    | ARCHIVE            | YES     | Archive storage engine                                         | NO           | NO   | NO         |
-    | ndbcluster         | NO      | Clustered, fault-tolerant tables                               | NULL         | NULL | NULL       |
-    +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
-    11 rows in set (0.00 sec)
-    ```
+* output
+  ```
+    mysql> show engines;
+  +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
+  | Engine             | Support | Comment                                                        | Transactions | XA   | Savepoints |
+  +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
+  | MEMORY             | YES     | Hash based, stored in memory, useful for temporary tables      | NO           | NO   | NO         |
+  | MRG_MYISAM         | YES     | Collection of identical MyISAM tables                          | NO           | NO   | NO         |
+  | CSV                | YES     | CSV storage engine                                             | NO           | NO   | NO         |
+  | FEDERATED          | NO      | Federated MySQL storage engine                                 | NULL         | NULL | NULL       |
+  | PERFORMANCE_SCHEMA | YES     | Performance Schema                                             | NO           | NO   | NO         |
+  | MyISAM             | YES     | MyISAM storage engine                                          | NO           | NO   | NO         |
+  | InnoDB             | DEFAULT | Supports transactions, row-level locking, and foreign keys     | YES          | YES  | YES        |
+  | ndbinfo            | NO      | MySQL Cluster system information storage engine                | NULL         | NULL | NULL       |
+  | BLACKHOLE          | YES     | /dev/null storage engine (anything you write to it disappears) | NO           | NO   | NO         |
+  | ARCHIVE            | YES     | Archive storage engine                                         | NO           | NO   | NO         |
+  | ndbcluster         | NO      | Clustered, fault-tolerant tables                               | NULL         | NULL | NULL       |
+  +--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
+  11 rows in set (0.00 sec)
+  ```
 ## DATABASE
 
 **Database** adalah tempat menyinpan data tabel di mysql, ibaratnya database itu foldernya dan tabel adalah filenya. biasanya satu aplikasi itu satu database meskipun bisa lebih. lumrahnya satu aplikasi menggunakan satu database.  
@@ -132,64 +133,64 @@ mysql memiliki berbagai cara melakukan pengolahan data.yang populer "**InnoDB**"
   CREATE DATABASE nama_database;
   ```
 
-  * output :
-    ```
-    mysql> create database belajar_db;
-    Query OK, 1 row affected (0.02 sec)
-    ```  
+* output :
+  ```
+  mysql> create database belajar_db;
+  Query OK, 1 row affected (0.02 sec)
+  ```  
 
 ### Melihat semua database
 * ```sql 
   SHOW DATABASES;
   ```
 
-  * output:
-    ```
-    mysql> show databases;
-    +--------------------+
-    | Database           |
-    +--------------------+
-    | belajar_db         |
-    | information_schema |
-    | mysql              |
-    | performance_schema |
-    | sys                |
-    +--------------------+
-    5 rows in set (0.00 sec)
-    ```
+* output:
+  ```
+  mysql> show databases;
+  +--------------------+
+  | Database           |
+  +--------------------+
+  | belajar_db         |
+  | information_schema |
+  | mysql              |
+  | performance_schema |
+  | sys                |
+  +--------------------+
+  5 rows in set (0.00 sec)
+  ```
 
 ### Menghapus database
 * ```sql 
   DROP DATABASE nama_database;
   ```
 
-  * output :
-    ```
-    mysql> drop database belajar_db;
-    Query OK, 0 rows affected (0.01 sec)
+* output :
+  ```
+  mysql> drop database belajar_db;
+  Query OK, 0 rows affected (0.01 sec)
 
-    mysql> show databases;
-    +--------------------+
-    | Database           |
-    +--------------------+
-    | information_schema |
-    | mysql              |
-    | performance_schema |
-    | sys                |
-    +--------------------+
-    4 rows in set (0.00 sec)
-    ```
+  mysql> show databases;
+  +--------------------+
+  | Database           |
+  +--------------------+
+  | information_schema |
+  | mysql              |
+  | performance_schema |
+  | sys                |
+  +--------------------+
+  4 rows in set (0.00 sec)
+  ```
 
 ### Memilih database
 * ```sql 
   USE nama_database;
   ```
 
-  * output
-    ```
-    mysql> use belajar_db;
-    Database changed
-    ```
+* output
+  ```
+  mysql> use belajar_db;
+  Database changed
+  ```
 ## TABLE
 Data di mysql di simpan dalam bentuk table,tiap tabel yang kita buat wajib di tentukan kolom dan tipenya.bisa juga merubah tabel yang sudah terlanjur kita buat.
 ### Membuat Table
@@ -208,15 +209,15 @@ Data di mysql di simpan dalam bentuk table,tiap tabel yang kita buat wajib di te
   SHOW TABLES;
   ```
 
-  * output :
-    ```
-    mysql> show tables;
-    +----------------------+
-    | Tables_in_belajar_db |
-    +----------------------+
-    | barang               |
-    +----------------------+
-    1 row in set (0.00 sec)
+* output :
+  ```
+  mysql> show tables;
+  +----------------------+
+  | Tables_in_belajar_db |
+  +----------------------+
+  | barang               |
+  +----------------------+
+  1 row in set (0.00 sec)
   ```
 ### Melihat Struktur Table
 * ```sql 
@@ -277,133 +278,133 @@ Data di mysql di simpan dalam bentuk table,tiap tabel yang kita buat wajib di te
       
     MODIFY nama_column tipe_data FIRST; (merubah tipe data dan memindahkan jadi kolom pertama)
   ```
-  * output :
-    * ADD
+* output :
+  * ADD
+  ```
+  mysql> ALTER TABLE barang ADD COLUMN kolom_tambahan int;
+  Query OK, 0 rows affected (0.03 sec)
+  Records: 0  Duplicates: 0  Warnings: 0
+  mysql> show create table barang;
+  +--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | Table  | Create Table
+
+                                          |
+  +--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  | barang | CREATE TABLE `barang` (
+    `id` varchar(10) NOT NULL,
+    `nama` varchar(20) DEFAULT NULL,
+    `jenis` varchar(20) DEFAULT NULL,
+    `harga` int NOT NULL DEFAULT '0',
+    `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `kolom_tambahan` int DEFAULT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
+  +--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+  ```
+  * DROP
     ```
-    mysql> ALTER TABLE barang ADD COLUMN kolom_tambahan int;
+    mysql> ALTER TABLE barang DROP COLUMN kolom_tambahan;
     Query OK, 0 rows affected (0.03 sec)
     Records: 0  Duplicates: 0  Warnings: 0
+
     mysql> show create table barang;
-    +--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    +--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
     | Table  | Create Table
 
-                                            |
-    +--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+        |
+    +--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | barang | CREATE TABLE `barang` (
+      `id` varchar(10) NOT NULL,
+      `nama` varchar(20) DEFAULT NULL,
+      `jenis` varchar(20) DEFAULT NULL,
+      `harga` int NOT NULL DEFAULT '0',
+      `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
+    +--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    ```
+  * RENAME
+    ```
+    mysql> ALTER TABLE barang RENAME COLUMN kolom_tambahan TO kolom_tambahan_rename;
+    Query OK, 0 rows affected (0.03 sec)
+    Records: 0  Duplicates: 0  Warnings: 0
+
+    mysql> show create table barang;
+    +--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Table  | Create Table
+
+                                                    |
+    +--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
     | barang | CREATE TABLE `barang` (
       `id` varchar(10) NOT NULL,
       `nama` varchar(20) DEFAULT NULL,
       `jenis` varchar(20) DEFAULT NULL,
       `harga` int NOT NULL DEFAULT '0',
       `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      `kolom_tambahan` int DEFAULT NULL
+      `kolom_tambahan_rename` int DEFAULT NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
-    +--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    +--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    1 row in set (0.00 sec)
     ```
-    * DROP
-      ```
-      mysql> ALTER TABLE barang DROP COLUMN kolom_tambahan;
-      Query OK, 0 rows affected (0.03 sec)
-      Records: 0  Duplicates: 0  Warnings: 0
+  * MODIFY 
+    ```
+    mysql> ALTER TABLE barang MODIFY kolom_tambahan_rename float;
+    Query OK, 4 rows affected (0.09 sec)
+    Records: 4  Duplicates: 0  Warnings: 0
 
-      mysql> show create table barang;
-      +--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Table  | Create Table
+    mysql> show create table barang;
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Table  | Create Table
 
-          |
-      +--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | barang | CREATE TABLE `barang` (
-        `id` varchar(10) NOT NULL,
-        `nama` varchar(20) DEFAULT NULL,
-        `jenis` varchar(20) DEFAULT NULL,
-        `harga` int NOT NULL DEFAULT '0',
-        `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
-      +--------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      ```
-    * RENAME
-      ```
-      mysql> ALTER TABLE barang RENAME COLUMN kolom_tambahan TO kolom_tambahan_rename;
-      Query OK, 0 rows affected (0.03 sec)
-      Records: 0  Duplicates: 0  Warnings: 0
+                                                                                                              |
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | barang | CREATE TABLE `barang` (
+      `id` varchar(10) NOT NULL,
+      `nama` varchar(20) DEFAULT NULL,
+      `jenis` varchar(20) DEFAULT NULL,
+      `harga` int NOT NULL DEFAULT '0',
+      `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      `kolom_tambahan_rename` float DEFAULT NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    1 row in set (0.00 sec)
+    ```
+  * MODIFY AFTER
+    ```
+    mysql> show create table barang;
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Table  | Create Table
 
-      mysql> show create table barang;
-      +--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Table  | Create Table
+                                                                                                              |
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | barang | CREATE TABLE `barang` (
+      `id` varchar(10) NOT NULL,
+      `kolom_tambahan_rename` float DEFAULT NULL,
+      `nama` varchar(20) DEFAULT NULL,
+      `jenis` varchar(20) DEFAULT NULL,
+      `harga` int NOT NULL DEFAULT '0',
+      `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    1 row in set (0.00 sec)
+    ```
+  * MODIFY FIRST
+    ```
+    mysql> show create table barang;
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | Table  | Create Table
 
-                                                      |
-      +--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | barang | CREATE TABLE `barang` (
-        `id` varchar(10) NOT NULL,
-        `nama` varchar(20) DEFAULT NULL,
-        `jenis` varchar(20) DEFAULT NULL,
-        `harga` int NOT NULL DEFAULT '0',
-        `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        `kolom_tambahan_rename` int DEFAULT NULL
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
-      +--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      1 row in set (0.00 sec)
-      ```
-    * MODIFY 
-      ```
-      mysql> ALTER TABLE barang MODIFY kolom_tambahan_rename float;
-      Query OK, 4 rows affected (0.09 sec)
-      Records: 4  Duplicates: 0  Warnings: 0
-
-      mysql> show create table barang;
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Table  | Create Table
-
-                                                                                                                |
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | barang | CREATE TABLE `barang` (
-        `id` varchar(10) NOT NULL,
-        `nama` varchar(20) DEFAULT NULL,
-        `jenis` varchar(20) DEFAULT NULL,
-        `harga` int NOT NULL DEFAULT '0',
-        `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        `kolom_tambahan_rename` float DEFAULT NULL
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      1 row in set (0.00 sec)
-      ```
-    * MODIFY AFTER
-      ```
-      mysql> show create table barang;
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Table  | Create Table
-
-                                                                                                                |
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | barang | CREATE TABLE `barang` (
-        `id` varchar(10) NOT NULL,
-        `kolom_tambahan_rename` float DEFAULT NULL,
-        `nama` varchar(20) DEFAULT NULL,
-        `jenis` varchar(20) DEFAULT NULL,
-        `harga` int NOT NULL DEFAULT '0',
-        `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      1 row in set (0.00 sec)
-      ```
-    * MODIFY FIRST
-      ```
-      mysql> show create table barang;
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | Table  | Create Table
-
-                                                                                                                |
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      | barang | CREATE TABLE `barang` (
-        `kolom_tambahan_rename` float DEFAULT NULL,
-        `id` varchar(10) NOT NULL,
-        `nama` varchar(20) DEFAULT NULL,
-        `jenis` varchar(20) DEFAULT NULL,
-        `harga` int NOT NULL DEFAULT '0',
-        `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
-      +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-      1 row in set (0.00 sec)
-      ```
+                                                                                                              |
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    | barang | CREATE TABLE `barang` (
+      `kolom_tambahan_rename` float DEFAULT NULL,
+      `id` varchar(10) NOT NULL,
+      `nama` varchar(20) DEFAULT NULL,
+      `jenis` varchar(20) DEFAULT NULL,
+      `harga` int NOT NULL DEFAULT '0',
+      `waktu_dibuat` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci |
+    +--------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+    1 row in set (0.00 sec)
+    ```
 ### Membuat ulang table (Reset)
 Semua data pada table akan di hapus. namun, table akan tetap ada
 * ```sql
@@ -3023,6 +3024,7 @@ Secara default fulltext ini bekerja secara incase-sensitive
 
   >oprator ~ akan akan berjalan jika tidak ada oprator +.
   >dari beberapa percobaan oprator ~ kadang tidak berhasil membuat score nya menjadi negatif.
+  >Kadang efeknya tidak terlihat → karena stopwords, panjang kata, atau dominan di dokumen.
 
   >oprator > < berjalan dengan baik jika ada oprator +. 
 * **Query expension** : mencari seperti natural language , namun melakukan dua kali pencarian. pencarian pertama menggunakan natural language, pencarian kedua menggunakan kedekatan hasil pertama contohnya mencari kata "database" ternyata di dalam database ada kata "mysql" maka pencarian kedua akan mencari kata "mysql" mesikpun tidak ada kata "database" nya.
@@ -3851,7 +3853,7 @@ relasi di mana data antar tabel bisa berelasi lebih dari satu antar datanya. con
 ## SUBQUERY
 merupakan query yang terletak di dalam query utama.kita bisa melakukan pencarian data berdasarkan hasil dari query lain.
 ### where
-contohnya untuk mencari dara harga barang di atas rata rata
+contohnya untuk mencari data harga barang di atas rata rata
 * ```sql
   SELECT nama,harga from barang WHERE harga > (SELECT AVG(harga) FROM barang);
   ```
@@ -3896,3 +3898,502 @@ mysql> SELECT nama,harga from barang WHERE harga > (SELECT AVG(harga) FROM baran
 ### from
 selain di "where" subquery juga bisa di lakukan di "from"
 contohnya ingin mencari harga tertinggi dari table hasil query join.
+untuk sub query sebaiknya menggunakan AS (alias) untuk mempermudah.
+* ```sql
+  SELECT MAX(hp.harga) FROM ( SELECT harga FROM item JOIN kategori ON (item.kategori = kategori.nama_kategori)) as hp;
+  ```
+* Output :
+```
+mysql> select * from item;                                                                                                  
++-----------+-----------------+---------+------------+
+| id_barang | nama_barang     | harga   | kategori   |
++-----------+-----------------+---------+------------+
+|         1 | Televisi        | 2500000 | Elektronik |
+|         2 | Smartphone      | 3000000 | Elektronik |
+|         3 | Kemeja          |  150000 | Pakaian    |
+|         4 | Celana Jeans    |  200000 | Pakaian    |
+|         5 | Keripik Kentang |   20000 | Makanan    |
+|         6 | Cokelat         |   25000 | Makanan    |
+|         7 | Novel           |   80000 | Buku       |
+|         8 | Ensiklopedia    |  150000 | Buku       |
+|         9 | Meja Belajar    |  450000 | Perabotan  |
+|        10 | Kursi           |  300000 | Perabotan  |
+|        11 | Resident Evil   |  200000 | games      |
++-----------+-----------------+---------+------------+
+11 rows in set (0.00 sec)
+
+mysql> select * from kategori;
++-------------+---------------+
+| id_kategori | nama_kategori |
++-------------+---------------+
+|           1 | Elektronik    |
+|           2 | Pakaian       |
+|           3 | Makanan       |
+|           4 | Buku          |
+|           5 | Perabotan     |
+|           6 | asesoris      |
++-------------+---------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT MAX(hp.harga) FROM ( SELECT harga FROM item JOIN kategori ON (item.kategori = kategori.nama_kategori)) as hp;
++---------------+
+| MAX(hp.harga) |
++---------------+
+|       3000000 |
++---------------+
+1 row in set (0.00 sec)
+```
+
+## SET OPRATOR
+SET operator di SQL dipakai untuk menggabungkan hasil query (bukan menggabungkan tabel seperti JOIN).
+Artinya, kamu bisa jalankan beberapa SELECT lalu satukan hasilnya jadi satu kumpulan data.
+### UNION
+Menggabungkan hasil dari dua atau lebih query dan akan Menghapus menghapus data duplikat.
+* ```sql
+  SELECT name FROM customers UNION SELECT name FROM employees;
+  ```
+* Output :
+```
+  mysql> select * from customers;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Andi  |
+|  2 | Budi  |
+|  3 | Citra |
+|  4 | Dewi  |
++----+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employees;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Budi  |
+|  2 | Citra |
+|  3 | Eko   |
+|  4 | Fajar |
++----+-------+
+4 rows in set (0.00 sec)
+mysql> SELECT name FROM customers UNION SELECT name FROM employees;
++-------+
+| name  |
++-------+
+| Andi  |
+| Budi  |
+| Citra |
+| Dewi  |
+| Eko   |
+| Fajar |
++-------+
+6 rows in set (0.00 sec)
+```
+### UNION ALL
+Sama dengan UNION, tapi tidak menghapus duplikat.
+* ```sql
+  SELECT name FROM customers UNION ALL SELECT name FROM employees;
+  ```
+* Output :
+```
+  mysql> select * from customers;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Andi  |
+|  2 | Budi  |
+|  3 | Citra |
+|  4 | Dewi  |
++----+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employees;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Budi  |
+|  2 | Citra |
+|  3 | Eko   |
+|  4 | Fajar |
++----+-------+
+4 rows in set (0.00 sec)
+mysql> SELECT name FROM customers UNION ALL SELECT name FROM employees;
++-------+
+| name  |
++-------+
+| Andi  |
+| Budi  |
+| Citra |
+| Dewi  |
+| Budi  |
+| Citra |
+| Eko   |
+| Fajar |
++-------+
+8 rows in set (0.00 sec)
+```
+### INTERSECT
+untuk ambil baris yang muncul di kedua query,Karena MySQL tidak mendukung langsung, biasanya disimulasikan pakai INNER JOIN atau IN
+* ```sql
+  SELECT name FROM customers WHERE name IN (SELECT name FROM employees);
+  # atau
+  SELECT customers.name FROM customers INNER JOIN employees ON (customers.name = employees.name);
+  ```
+* Output :
+```
+  mysql> select * from customers;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Andi  |
+|  2 | Budi  |
+|  3 | Citra |
+|  4 | Dewi  |
++----+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employees;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Budi  |
+|  2 | Citra |
+|  3 | Eko   |
+|  4 | Fajar |
++----+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT name FROM customers WHERE name IN (SELECT name FROM employees);
++-------+
+| name  |
++-------+
+| Budi  |
+| Citra |
++-------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT customers.name FROM customers INNER JOIN employees ON (customers.name = employees.name);
++-------+
+| name  |
++-------+
+| Budi  |
+| Citra |
++-------+
+2 rows in set (0.00 sec)
+
+```
+### MINUS
+untuk ambil baris yang ada di query pertama tapi tidak ada di query kedua.
+Bisa disimulasikan pakai LEFT JOIN ... IS NULL atau NOT IN.
+* ```sql
+  SELECT name FROM customers WHERE name NOT IN (SELECT name FROM employees);
+  #atau
+  SELECT * FROM customers LEFT JOIN employees ON (customers.name = employees.name) WHERE employees.name IS NULL;
+  ```
+* Output :
+```
+  mysql> select * from customers;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Andi  |
+|  2 | Budi  |
+|  3 | Citra |
+|  4 | Dewi  |
++----+-------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employees;
++----+-------+
+| id | name  |
++----+-------+
+|  1 | Budi  |
+|  2 | Citra |
+|  3 | Eko   |
+|  4 | Fajar |
++----+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM customers LEFT JOIN employees ON (customers.name = employees.name) WHERE employees.name IS NULL;
++----+------+------+------+
+| id | name | id   | name |
++----+------+------+------+
+|  1 | Andi | NULL | NULL |
+|  4 | Dewi | NULL | NULL |
++----+------+------+------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT name FROM customers WHERE name NOT IN (SELECT name FROM employees);
++------+
+| name |
++------+
+| Andi |
+| Dewi |
++------+
+2 rows in set (0.00 sec)
+
+```
+
+## TRANSACTION
+Transaction adalah sekumpulan operasi SQL yang diperlakukan sebagai satu kesatuan.
+Artinya, semua query di dalamnya harus berhasil semua, atau kalau ada yang gagal → semuanya dibatalkan (rollback).
+
+### Aturan Transaction: ACID**
+- Atomicity → semua atau tidak sama sekali.
+- Consistency → data tetap konsisten.
+- Isolation → tiap transaksi terpisah.
+- Durability → perubahan yang sudah commit tidak hilang.
+
+### Perintah Utama Transaksi di MySQL
+- `START TRANSACTION `atau `BEGIN`: Memulai transaksi baru ( lebih di sarang kan menggunakan START TRANSACTION supaya tidak ambigu dengan BEGIN...END)
+- `COMMIT`: Menyimpan semua perubahan dalam transaksi ke database secara permanen.
+- `ROLLBACK`: Membatalkan semua perubahan dalam transaksi jika terjadi kesalahan.
+- `SAVEPOINT`: Menandai titik dalam transaksi untuk rollback parsial
+- `ROLLBACK TO SAVEPOINT`: Mengembalikan transaksi ke savepoint tertentu tanpa membatalkan
+
+Contoh :
+```sql
+-- Membuat tabel users dengan engine InnoDB untuk mendukung transaksi
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(50),
+    saldo INT
+) ENGINE=InnoDB;
+
+-- Memulai transaksi
+START TRANSACTION;
+
+-- Menambahkan data pertama (user bernama Ali dengan saldo 1000)
+INSERT INTO users (nama, saldo) VALUES ('Ali', 1000);
+
+-- Membuat savepoint setelah insert pertama
+SAVEPOINT savepoint_ali;
+
+-- Menambahkan data kedua (user bernama Budi dengan saldo 500)
+INSERT INTO users (nama, saldo) VALUES ('Budi', 500);
+
+-- Mengembalikan ke savepoint_ali (menghapus insert Budi, tapi Ali tetap ada)
+ROLLBACK TO savepoint_ali;
+
+-- Menyimpan perubahan (hanya data Ali yang tersimpan)
+COMMIT;
+
+-- Memulai transaksi baru
+START TRANSACTION;
+
+-- Menambahkan data lain (user bernama Citra dengan saldo 750)
+INSERT INTO users (nama, saldo) VALUES ('Citra', 750);
+
+-- Membatalkan transaksi (data Citra tidak akan tersimpan)
+ROLLBACK;
+
+-- Menampilkan isi tabel untuk verifikasi
+SELECT * FROM users;
+```
+
+Note : 
+- transaction tidak mendukung DDL (Data Definiton Language) seperti merubah struktur,membuat tabel,menambah kolom,menghapus tabel,menghapus database dll.
+- transaction hanya Mendukung DML (Data Manipulation language) seperti insert,update,delete.
+- 
+## LOCKING
+ketikan menggunakan transaction, secara otomatis data kita di LOCK, hal ini membuat data kita jadi aman. locking ini membuat pihak lain yang akan melakukan perubahan data di paksa menunggu.
+selain secara otomatis kita juga bisa melakukannya secara manual. locking manual kadang bisa menyebabkan deadlock. gunakan `SHOW ENGINE INNODB STATUS`
+### Row Locking
+karena kadang ketika update data kita biasanya melakukan select terlebih dahulu untuk memastikan keberadaan data. kita juga bisa melakukan locking dengan perintah
+```sql
+SELECT ... FOR UPDATE
+```
+contoh:
+```sql
+START TRANSACTION;
+
+SELECT balance FROM accounts WHERE id = 1 FOR UPDATE;
+UPDATE accounts SET balance = balance - 200 WHERE id = 1;
+
+COMMIT;
+```
+### Table Locking
+ada dua jenis table lock
+#### READ
+- Banyak session bisa membaca tabel bersamaan.
+- Tidak ada session yang boleh menulis (INSERT, UPDATE, DELETE) sampai lock dilepas.
+- Dipakai kalau kita ingin memastikan data tidak berubah saat dibaca.
+```sql
+LOCK TABLES nama_table READ;
+```
+```sql
+LOCK TABLES accounts READ;
+
+SELECT * FROM accounts;   -- ✅ boleh
+UPDATE accounts SET balance = 200 WHERE id = 1;  -- ❌ error / menunggu
+
+UNLOCK TABLES;
+```
+#### WRITE
+- Hanya satu session yang boleh membaca dan menulis tabel.
+- Session lain tidak bisa baca/tulis sampai lock dilepas.
+- Dipakai kalau programmer mau update banyak data sekaligus dan tidak ingin ada orang lain mengganggu.
+
+```sql
+LOCK TABLES nama_table WRITE;
+```
+
+```sql
+LOCK TABLES accounts WRITE;
+
+UPDATE accounts SET balance = balance + 100;  -- ✅ boleh
+SELECT * FROM accounts;                      -- ✅ boleh
+-- session lain: SELECT / UPDATE akan ❌ menunggu
+
+UNLOCK TABLES;
+```
+### Lock instance
+Perintah MySQL (mulai versi 8.0.22) untuk mengunci instance database supaya bisa dilakukan backup konsisten.menjamin semua data freeze dalam keadaan konsisten, sehingga dump/snapshot tidak menghasilkan data campur aduk.
+
+- Operasi DDL (ubah struktur tabel, create/drop index, dll) diblokir.
+- Operasi DML (INSERT, UPDATE, DELETE) masih bisa jalan dalam banyak kasus, jadi tidak terlalu mengganggu aplikasi.
+- Backup tool (seperti mysqldump atau xtrabackup) bisa membaca data dengan kondisi aman.
+
+Dalam lock ini DML masih bisa di lakukan tapi yang di backup adalah snapshoot dari keadaan di titik tertentu.
+
+```sql
+LOCK INSTANCE FOR BACKUP;
+# jika sudah di backup gunakan
+UNLOCK INSTANCE;
+```
+
+## USER MANAGEMENT
+- Buat user khusus per aplikasi → lebih aman daripada pakai root.
+- Batasi akses sesuai kebutuhan → misalnya aplikasi cuma butuh SELECT → jangan dikasih DROP.
+- Pakai host restriction → 'user'@'localhost' untuk mencegah akses dari luar.
+- Gunakan password kuat → untuk mencegah brute force.
+### Membuat User Baru
+```sql
+CREATE USER 'nama_user'@'localhost' IDENTIFIED BY 'password';
+```
+- 'nama_user'@'localhost' → user hanya bisa login dari mesin lokal.
+- Bisa diganti jadi 'nama_user'@'%' kalau user boleh login dari host mana saja (lebih fleksibel tapi kurang aman).
+### Memberikan Hak Akses (Privileges)
+```sql
+GRANT SELECT, INSERT, UPDATE, DELETE ON nama_database.* TO 'nama_user'@'localhost';
+```
+- Sebelum memberikan hak akses sebaiknya buat databasenya terlebih dahulu.
+- Aplikasi biasanya cuma dikasih hak SELECT, INSERT, UPDATE, DELETE.
+- Admin dev bisa dikasih hak lebih luas (misalnya ALL PRIVILEGES). 
+  
+Contoh full access:
+```sql
+GRANT ALL PRIVILEGES ON nama_database.* TO 'nama_user'@'localhost';
+```
+Gunakan `flush` untuk menerapkan perubahan hak akses :
+```sql
+FLUSH PRIVILEGES;
+```
+### Mencabut Hak Akses User
+```sql
+REVOKE privilege_list ON database_name.table_name FROM 'username'@'host';
+```
+Contoh :
+
+Untuk mencabut hak akses UPDATE
+```sql
+REVOKE UPDATE ON appku.* FROM 'appuser'@'localhost';
+```
+Untuk mencabut semua hak akses
+```sql
+REVOKE ALL PRIVILEGES ON appku.* FROM 'appuser'@'localhost';
+```
+Untuk mencabut semua hak akses secara global
+```sql
+REVOKE ALL PRIVILEGES ON *.* FROM 'appuser'@'%';
+```
+### Melihat Hak Akses User
+```sql
+SHOW GRANTS FOR 'nama_user'@'localhost';
+```
+### Mengubah Password User
+```sql
+ALTER USER 'nama_user'@'localhost' IDENTIFIED BY 'password_baru';
+```
+### Menghapus User
+```sql
+DROP USER 'nama_user'@'localhost';
+```
+
+## BACKUP DAN RESTORE
+
+### BACKUP
+Backup artinya kita menyimpan data (biasanya dalam bentuk file SQL) supaya bisa dipulihkan lagi nanti.
+```bash
+mysqldump -u username -p nama_database > backup.sql
+```
+-  -u username → user MySQL (biasanya root atau user admin).
+-  -p → minta password.
+-  nama_database → database yang mau dibackup.
+-  backup.sql → file hasil backup.
+
+#### Backup Semua database
+```bash
+mysqldump -u username -p --all-databases > alldb_backup.sql
+```
+#### Backup tabel tertentu
+```bash
+mysqldump -u username -p nama_database nama_tabel > tabel_backup.sql
+```
+#### Backup hanya strukturnya saja
+```bash
+mysqldump -u username -p --no-data nama_database > struktur.sql
+```
+### RESTORE
+Restore artinya kita memulihkan database dari file hasil backup.
+#### Restore ke Database Baru
+Buat dulu database kosong:
+```sql
+CREATE DATABASE appku_restore;
+```
+Lalu jalankan:
+```bash
+mysql -u username -p appku_restore < backup.sql
+```
+#### Restore ke Database yang Sama
+Hati-hati karena bisa menimpa data lama.
+```bash
+mysql -u username -p nama_database < backup.sql
+```
+#### Import Langsung dari MySQL CLI
+Kalau sudah login ke MySQL:
+```sql
+USE nama_database;
+SOURCE /path/backup.sql;
+```
+
+## QUOTE
+Dalam MySQL, ada beberapa jenis quote yang digunakan untuk tujuan berbeda:
+### Single Quote (`'...'`)
+Digunakan untuk **string value** (nilai data di dalam query).
+
+Contoh:
+```sql
+SELECT * FROM murids WHERE nama = 'alice';
+```
+### Double Quote (`"..."`)
+Digunakan untuk identifier (nama objek database seperti tabel, kolom, atau database).
+⚠️ Catatan: Di MySQL, double quote bisa dipakai jika mode ANSI_QUOTES aktif.
+Kalau tidak, double quote akan dianggap sebagai string value, sama seperti single quote.
+
+contoh :
+```sql
+SELECT * FROM "murids" WHERE "nama" = 'alice';
+```
+### Backtick (\`...\`)
+Backtick adalah cara default di MySQL untuk menandai identifier (nama tabel, kolom, atau database), terutama jika:
+
+- Nama tabel/kolom sama dengan keyword MySQL (misalnya order, select).
+
+- Nama tabel/kolom mengandung spasi atau karakter khusus.
+
+ini paling mana di gunakan karena sudah default mysql
+
+contoh:
+```sql
+SELECT * FROM `murids` WHERE `nama` = 'alice';
+```
